@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ماشین حساب افت فشار لجن‌کش (هد لاس)</title>
+
+  <style>
+    body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+            text-align: right;
+            box-sizing: border-box;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="number"],
+        select {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        input[type="number"]:focus,
+        select:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+        }
+        .unit-label {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 0.9em;
+            color: #777;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #6f42c1; /* Purple */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 30px;
+        }
+        button:hover {
+            background-color: #5a359b;
+            transform: translateY(-2px);
+        }
+        .results {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px dashed #e0e0e0;
+            display: none; /* Hidden by default */
+        }
+        .results h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            background-color: #efebf7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 5px solid #6f42c1;
+        }
+        .result-item strong {
+            color: #5a359b;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .result-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        .result-description {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+        .error-message {
+            color: #dc3545;
+            margin-top: 10px;
+            font-size: 0.9em;
+            text-align: center;
+            display: none;
+        }
+        .note {
+            font-size: 0.9em;
+            color: #555;
+            text-align: justify;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .section-header {
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            color: #2c3e50;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+        .connection-group {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            background-color: #fcfcfc;
+        }
+        .connection-group label {
+            font-weight: normal;
+        }
+        .connection-group input[type="number"] {
+            width: 80px; /* Smaller input for quantity */
+            display: inline-block;
+            margin-right: 10px;
+        }
+  </style>
+
+  
+</head>
+<body>
+  <div class="container">
+        <h2>ماشین حساب افت فشار لجن‌کش (افت هد)</h2>
+        <p style="text-align: center; color: #666; font-size: 0.95em;">
+            افت فشار (هد) در لوله‌کشی برای سیالات غلیظ مانند لجن و فاضلاب را تخمین بزنید.
+        </p>
+
+        <div class="section-header">مشخصات جریان و لوله</div>
+
+        <div class="form-group">
+            <label for="flowRateSlurry">1. دبی جریان سیال:</label>
+            <input type="number" id="flowRateSlurry" min="1" step="1" placeholder="مثال: 200">
+            <span class="unit-label">لیتر بر دقیقه (LPM)</span>
+            <small>حجم سیالی که در هر دقیقه از لوله عبور می‌کند.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="pipeDiameterSlurry">2. قطر داخلی لوله:</label>
+            <input type="number" id="pipeDiameterSlurry" min="0.025" step="0.005" placeholder="مثال: 0.05">
+            <span class="unit-label">متر (m)</span>
+            <small>قطر داخلی واقعی لوله (مثلاً 0.05 متر برای لوله 2 اینچ).</small>
+        </div>
+
+        <div class="form-group">
+            <label for="pipeLengthSlurry">3. طول مستقیم لوله:</label>
+            <input type="number" id="pipeLengthSlurry" min="0.1" step="0.1" placeholder="مثال: 30">
+            <span class="unit-label">متر (m)</span>
+            <small>طول مقطع مستقیم لوله.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="pipeMaterialSlurry">4. جنس لوله:</label>
+            <select id="pipeMaterialSlurry">
+                <option value="0.0000015">پلاستیک/HDPE (صاف)</option>
+                <option value="0.000015">PVC/CPVC</option>
+                <option value="0.000045">فولاد (زبری متوسط)</option>
+                <option value="0.00015">چدن (کهنه/زبری بالا)</option>
+            </select>
+            <small>زبری داخلی لوله بر افت فشار تأثیرگذار است.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="slurryType">5. نوع سیال / لجن:</label>
+            <select id="slurryType" onchange="updateSlurryProperties()">
+                <option value="water">آب تمیز (مرجع)</option>
+                <option value="light_sewage">فاضلاب خانگی سبک</option>
+                <option value="heavy_sewage">فاضلاب خانگی سنگین</option>
+                <option value="light_slurry">لجن رقیق / پساب صنعتی سبک</option>
+                <option value="medium_slurry">لجن متوسط / دوغاب</option>
+                <option value="heavy_slurry">لجن غلیظ / گل و لای سنگین</option>
+            </select>
+            <small>انتخاب نوع سیال به طور تقریبی چگالی و ویسکوزیته آن را تنظیم می‌کند.</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="customDensity">چگالی تقریبی سیال (اختیاری):</label>
+            <input type="number" id="customDensity" min="900" max="2000" step="10" placeholder="پیش‌فرض: 1000">
+            <span class="unit-label">کیلوگرم بر متر مکعب</span>
+            <small>اگر چگالی دقیق‌تر سیال را می‌دانید، اینجا وارد کنید.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="customViscosity">ویسکوزیته کینماتیک تقریبی سیال (اختیاری):</label>
+            <input type="number" id="customViscosity" min="0.000001" step="0.0000001" placeholder="پیش‌فرض: 0.000001">
+            <span class="unit-label">متر مربع بر ثانیه ($m^2/s$)</span>
+            <small>اگر ویسکوزیته دقیق‌تر را می‌دانید. برای آب حدود $1 \times 10^{-6}$ است.</small>
+        </div>
+
+        <div class="section-header">افت فشار ناشی از اتصالات (طول معادل)</div>
+        <p style="font-size: 0.9em; color: #666; margin-bottom: 15px;">
+            تعداد اتصالات رایج در مسیر لوله‌کشی را وارد کنید تا افت فشار ناشی از آن‌ها نیز محاسبه شود.
+        </p>
+
+        <div class="connection-group">
+            <div class="form-group">
+                <label for="numElbows90Slurry">تعداد زانو 90 درجه:</label>
+                <input type="number" id="numElbows90Slurry" min="0" value="0">
+            </div>
+            <div class="form-group">
+                <label for="numCheckValvesSlurry">تعداد شیر یکطرفه (چک ولو):</label>
+                <input type="number" id="numCheckValvesSlurry" min="0" value="0">
+            </div>
+            </div>
+
+        <button onclick="calculateSlurryHeadLoss()">محاسبه افت فشار</button>
+
+        <p class="error-message" id="errorMessage">لطفاً تمامی فیلدهای الزامی را با اعداد مثبت و معتبر پر کنید.</p>
+
+        <div class="results" id="results">
+            <h3>نتایج محاسبه افت فشار:</h3>
+
+            <div class="result-item">
+                <strong>سرعت جریان سیال در لوله:</strong>
+                <span id="outputSlurryVelocity" class="result-value"></span>
+                <div class="result-description">سرعت سیال در داخل لوله. سرعت‌های کمتر از 1 متر بر ثانیه در لجن‌کش‌ها ممکن است منجر به ته نشینی جامدات شود.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>افت هد در طول مستقیم لوله:</strong>
+                <span id="outputSlurryPipeLoss" class="result-value"></span>
+                <div class="result-description">افت فشار ناشی از اصطکاک سیال با دیواره‌های داخلی لوله.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>افت هد ناشی از اتصالات:</strong>
+                <span id="outputSlurryFittingsLoss" class="result-value"></span>
+                <div class="result-description">افت فشار ناشی از آشفتگی جریان در اتصالات.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>کل افت هد (فشار) سیستم:</strong>
+                <span id="outputSlurryTotalLoss" class="result-value"></span>
+                <div class="result-description">مجموع افت فشار در طول لوله و اتصالات. این افت باید توسط پمپ تامین شود.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>کل افت فشار:</strong>
+                <span id="outputSlurryTotalPressureLoss" class="result-value"></span>
+                <div class="result-description">معادل افت هد به واحد فشار (بار).</div>
+            </div>
+
+            <div class="note">
+                <p><strong>فرمول‌های استفاده شده (معادله دارسی-ویسباخ):</strong></p>
+                <ul>
+                    <li>$h_f = f \times \frac{L}{D} \times \frac{V^2}{2g}$</li>
+                    <li>$Re = \frac{V \times D}{\nu}$ (عدد رینولدز)</li>
+                    <li>که در آن: $h_f$ افت هد، $f$ ضریب اصطکاک، $L$ طول لوله، $D$ قطر داخلی، $V$ سرعت سیال، $g$ شتاب گرانش، $Re$ عدد رینولدز، $\nu$ ویسکوزیته کینماتیک.</li>
+                </ul>
+                <p>
+                    **توجه مهم:** محاسبات افت فشار برای سیالات غیرنیوتنی (مانند لجن غلیظ) بسیار پیچیده‌تر است و به روش‌های پیشرفته‌تر (مثلاً مدل‌های Bingham Plastic یا Power Law) نیاز دارد. این ماشین حساب از تقریب‌ها و فرمول‌های ساده شده برای سیالات نیوتنی استفاده می‌کند که ممکن است برای لجن‌های بسیار غلیظ دقت کمتری داشته باشد.
+                </p>
+            </div>
+        </div>
+    </div>
+
+  <script>
+    function updateSlurryProperties() {
+            const slurryType = document.getElementById('slurryType').value;
+            let density, viscosity;
+
+            switch (slurryType) {
+                case 'water':
+                    density = 1000; // kg/m^3
+                    viscosity = 0.000001; // m^2/s (approx for water at 20C)
+                    break;
+                case 'light_sewage':
+                    density = 1020;
+                    viscosity = 0.0000015;
+                    break;
+                case 'heavy_sewage':
+                    density = 1050;
+                    viscosity = 0.0000025;
+                    break;
+                case 'light_slurry':
+                    density = 1100;
+                    viscosity = 0.000005;
+                    break;
+                case 'medium_slurry':
+                    density = 1200;
+                    viscosity = 0.00001;
+                    break;
+                case 'heavy_slurry':
+                    density = 1400;
+                    viscosity = 0.00002;
+                    break;
+            }
+            document.getElementById('customDensity').value = density;
+            document.getElementById('customViscosity').value = viscosity;
+        }
+
+        function calculateSlurryHeadLoss() {
+            const flowRateLPM = parseFloat(document.getElementById('flowRateSlurry').value);
+            const pipeDiameterM = parseFloat(document.getElementById('pipeDiameterSlurry').value);
+            const pipeLengthM = parseFloat(document.getElementById('pipeLengthSlurry').value);
+            const pipeMaterialRoughness = parseFloat(document.getElementById('pipeMaterialSlurry').value);
+            
+            let customDensity = parseFloat(document.getElementById('customDensity').value);
+            let customViscosity = parseFloat(document.getElementById('customViscosity').value);
+
+            // Connection quantities
+            const numElbows90 = parseInt(document.getElementById('numElbows90Slurry').value) || 0;
+            const numCheckValves = parseInt(document.getElementById('numCheckValvesSlurry').value) || 0;
+
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.style.display = 'none';
+
+            if (isNaN(flowRateLPM) || flowRateLPM <= 0 ||
+                isNaN(pipeDiameterM) || pipeDiameterM <= 0 ||
+                isNaN(pipeLengthM) || pipeLengthM < 0) {
+                errorMessage.textContent = "لطفاً تمامی فیلدهای الزامی (دبی، قطر، طول لوله) را با اعداد مثبت و معتبر پر کنید.";
+                errorMessage.style.display = 'block';
+                document.getElementById('results').style.display = 'none';
+                return;
+            }
+
+            // Fallback to selected slurry type properties if custom inputs are invalid
+            if (isNaN(customDensity) || customDensity <= 0) {
+                updateSlurryProperties(); // Recalculate based on dropdown
+                customDensity = parseFloat(document.getElementById('customDensity').value);
+            }
+            if (isNaN(customViscosity) || customViscosity <= 0) {
+                updateSlurryProperties(); // Recalculate based on dropdown
+                customViscosity = parseFloat(document.getElementById('customViscosity').value);
+            }
+
+            // --- Constants ---
+            const g = 9.81; // Acceleration due to gravity (m/s^2)
+
+            // Convert flow rate from LPM to m^3/s
+            const flowRateM3s = flowRateLPM / 60000;
+
+            // Calculate pipe cross-sectional area
+            const pipeArea = Math.PI * Math.pow(pipeDiameterM / 2, 2);
+
+            // Calculate velocity (V = Q/A)
+            const velocity = flowRateM3s / pipeArea;
+
+            // Calculate Reynolds Number (Re = V * D / nu) where nu is kinematic viscosity
+            const reynoldsNumber = (velocity * pipeDiameterM) / customViscosity;
+
+            let frictionFactor_f = 0; // Darcy friction factor
+
+            // Determine friction factor based on flow regime (Colebrook-White simplified)
+            if (reynoldsNumber < 2000) { // Laminar flow
+                frictionFactor_f = 64 / reynoldsNumber;
+            } else { // Turbulent flow (or transition, treated as turbulent for safety)
+                const relativeRoughness = pipeMaterialRoughness / pipeDiameterM;
+                // Haaland equation for explicit friction factor (good approximation for turbulent)
+                frictionFactor_f = Math.pow(-1.8 * Math.log10(Math.pow(relativeRoughness / 3.7, 1.11) + (6.9 / reynoldsNumber)), -2);
+            }
+            
+            // --- Calculate Head Loss in Straight Pipe (Darcy-Weisbach) ---
+            const headLossPipe = frictionFactor_f * (pipeLengthM / pipeDiameterM) * (Math.pow(velocity, 2) / (2 * g));
+
+            // --- Calculate Head Loss in Fittings (Equivalent Length Method) ---
+            // K values for common fittings for typical slurry applications (can be higher than water)
+            const K_elbow90 = 40; // Higher for slurry
+            const K_checkValve = 150; // Higher for slurry
+
+            let equivalentLengthFittings = 0;
+            equivalentLengthFittings += numElbows90 * K_elbow90 * pipeDiameterM;
+            equivalentLengthFittings += numCheckValves * K_checkValve * pipeDiameterM;
+            
+            // Head loss due to fittings (using equivalent length as an additional pipe length)
+            const headLossFittings = frictionFactor_f * (equivalentLengthFittings / pipeDiameterM) * (Math.pow(velocity, 2) / (2 * g));
+
+            // --- Total Head Loss ---
+            const totalHeadLoss = headLossPipe + headLossFittings;
+
+            // Convert total head loss from meters to Bar (1 meter water column approx 0.0981 Bar or 10 meters approx 1 Bar)
+            // Note: For fluids other than water, 1 meter of head = (rho * g) Pa
+            const totalPressureLossPa = totalHeadLoss * customDensity * g;
+            const totalPressureLossBar = totalPressureLossPa / 100000; // 1 Bar = 100,000 Pa
+            
+            // --- Display Results ---
+            document.getElementById('outputSlurryVelocity').textContent = `${velocity.toFixed(2)} متر بر ثانیه`;
+            document.getElementById('outputSlurryPipeLoss').textContent = `${headLossPipe.toFixed(2)} متر`;
+            document.getElementById('outputSlurryFittingsLoss').textContent = `${headLossFittings.toFixed(2)} متر`;
+            document.getElementById('outputSlurryTotalLoss').textContent = `${totalHeadLoss.toFixed(2)} متر`;
+            document.getElementById('outputSlurryTotalPressureLoss').textContent = `${totalPressureLossBar.toFixed(2)} بار`;
+
+            document.getElementById('results').style.display = 'block';
+        }
+
+        // Initialize slurry properties on page load
+        document.addEventListener('DOMContentLoaded', updateSlurryProperties);
+  </script>
+</body>
+</html>
